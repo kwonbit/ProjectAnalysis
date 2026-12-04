@@ -15,3 +15,8 @@
 - 주요 기술: React, Supabase, Cloudflare Pages
 
 ※ 금액과 일정은 요구사항 최종 확정 전 제안 기준이며, 세부 범위와 검수 기준은 계약 시 확정합니다.
+
+
+## 학원 전용 교재 주문·판매 플랫폼 제안서
+- [학원 교재몰 제안서 웹페이지](./hakwon/index.html)
+- [학원 교재몰 제안서 원문](./hakwon/proposal.md)
