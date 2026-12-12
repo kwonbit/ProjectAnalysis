@@ -3,20 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="프로젝트별 사업 제안서를 확인할 수 있는 제안서 자료실입니다.">
-<title>프로젝트 제안서 자료실</title>
+<meta name="description" content="프로젝트 제안서와 운영 중인 프로젝트 서비스를 한곳에서 확인할 수 있는 자료실입니다.">
+<title>프로젝트 포트폴리오 | ProjectAnalysis</title>
 <style>
-:root{--ink:#172338;--muted:#64748b;--line:#e2e8f0;--blue:#2457a7;--bg:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.7}
-main{max-width:1000px;margin:0 auto;padding:48px 22px 64px}
+:root{--ink:#172338;--muted:#64748b;--line:#e2e8f0;--blue:#2457a7;--bg:#f4f7fb;--surface:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.7}
+main{max-width:1080px;margin:0 auto;padding:42px 22px 64px}
 header{padding:42px 38px;border-radius:22px;background:linear-gradient(135deg,#142b4d,#2d65ad);color:#fff;box-shadow:0 12px 32px #19345c20}
 .eyebrow{font-size:12px;letter-spacing:.16em;opacity:.78;font-weight:700}
 h1{font-size:32px;line-height:1.3;margin:12px 0}
-header p{margin:0;max-width:680px;color:#e3ecf8}
-.count{display:inline-block;margin-top:22px;padding:5px 12px;border:1px solid #ffffff55;border-radius:999px;font-size:13px}
-h2{font-size:21px;margin:34px 0 14px}
+header p{margin:0;max-width:720px;color:#e3ecf8}
+.tabs{display:flex;gap:8px;margin:28px 0 20px;padding:6px;background:#e8eef7;border-radius:13px;width:max-content;max-width:100%}
+.tab{appearance:none;border:0;background:transparent;color:#52627a;font:inherit;font-size:15px;font-weight:700;padding:10px 22px;border-radius:9px;cursor:pointer}
+.tab[aria-selected="true"]{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0f172a12}
+.panel[hidden]{display:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}
+h2{font-size:21px;margin:0}
+.count{font-size:13px;color:var(--muted)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-article{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #0f172a08;min-height:270px}
+article{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 5px 18px #0f172a08;min-height:270px}
 .num{width:34px;height:34px;display:grid;place-items:center;background:#eaf1fb;color:var(--blue);font-weight:800;border-radius:10px;font-size:14px}
 h3{font-size:18px;line-height:1.45;margin:16px 0 8px}
 .desc{font-size:14px;color:var(--muted);margin:0 0 18px}
@@ -24,66 +30,78 @@ h3{font-size:18px;line-height:1.45;margin:16px 0 8px}
 .tag{font-size:11px;color:#42536b;background:#f1f5f9;padding:4px 8px;border-radius:999px}
 a.go{display:flex;justify-content:space-between;align-items:center;text-decoration:none;background:var(--blue);color:white;padding:10px 14px;border-radius:9px;font-size:14px;font-weight:700}
 a.go:hover{background:#193f7d}
+.project article{min-height:245px}
+.project-type{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.04em}
+a.external{background:#17634a}
+a.external:hover{background:#104c39}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
-@media(max-width:760px){main{padding:22px 14px 40px}header{padding:30px 23px}h1{font-size:26px}.cards{grid-template-columns:1fr}article{min-height:0}}
-@media print{body{background:white}main{padding:0}header{print-color-adjust:exact}.cards{grid-template-columns:1fr 1fr}a.go{color:white;print-color-adjust:exact}}
+@media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){main{padding:22px 14px 40px}header{padding:30px 23px}h1{font-size:26px}.cards{grid-template-columns:1fr}article{min-height:0}.tabs{width:100%}.tab{flex:1;padding:10px 12px}}
+@media print{body{background:white}main{padding:0}header{print-color-adjust:exact}.tabs{display:none}.panel[hidden]{display:block}.cards{grid-template-columns:1fr 1fr}a.go{color:white;print-color-adjust:exact}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="eyebrow">PROJECT ANALYSIS · PROPOSAL LIBRARY</div>
-<h1>프로젝트 제안서 자료실</h1>
-<p>검토 및 협의를 위해 작성한 프로젝트별 제안서를 한곳에서 확인하실 수 있습니다. 각 항목의 제안서 보기 링크를 선택하면 상세 제안서 페이지로 이동합니다.</p>
-<span class="count">등록된 제안서 6건</span>
+<div class="eyebrow">PROJECT ANALYSIS · PORTFOLIO</div>
+<h1>프로젝트 자료실</h1>
+<p>진행한 프로젝트의 제안서와 실제 운영·시연 중인 서비스를 한곳에서 확인할 수 있습니다. 상단 탭을 선택해 원하는 목록으로 이동하세요.</p>
 </header>
-<h2>제안서 목차</h2>
-<div class="cards">
-<article>
-<div class="num">01</div>
-<h3>제조 현장-CS 실시간 협업 시스템 구축</h3>
-<p class="desc">외주 CS와 제조 현장·물류처를 직접 연결해 불량 판정 및 배송 문의를 신속하게 처리하고, 본사에서 요청·응답 이력과 지연 현황을 통합 관리하는 웹 시스템입니다.</p>
-<div class="tags"><span class="tag">CS 업무</span><span class="tag">실시간 알림</span><span class="tag">현장 협업</span></div>
-<a class="go" href="./cs/"><span>제안서 보기</span><span aria-hidden="true">→</span></a>
-</article>
-<article>
-<div class="num">02</div>
-<h3>학원 전용 교재 주문·판매 플랫폼 구축</h3>
-<p class="desc">학원별 전용 URL·QR을 통해 수강생과 학부모가 로그인 없이 지정 교재를 주문·결제하고, 총판 관리자가 학원·교재·주문·배송·매출을 통합 관리하는 판매몰입니다.</p>
-<div class="tags"><span class="tag">학원별 주문몰</span><span class="tag">PG 결제</span><span class="tag">주문·배송 관리</span></div>
-<a class="go" href="./hakwon/"><span>제안서 보기</span><span aria-hidden="true">→</span></a>
-</article>
-<article>
-<div class="num">03</div>
-<h3>중고차 차량 검수 및 고객용 리포트 시스템 구축</h3>
-<p class="desc">여러 지점의 직원이 차량 검수 항목·사진·판금 및 도막 수치를 입력하면 고객용 모바일 리포트를 생성하고, 차량별 URL과 카카오 알림톡으로 결과를 전달하는 시스템입니다.</p>
-<div class="tags"><span class="tag">차량 검수</span><span class="tag">모바일 리포트</span><span class="tag">카카오 알림톡</span></div>
-<a class="go" href="./salecar/"><span>제안서 보기</span><span aria-hidden="true">→</span></a>
-</article>
 
-<article>
-<div class="num">04</div>
-<h3>희망이음 은행 거래내역 자동 분류 및 회계 입력 시스템 구축</h3>
-<p class="desc">은행별 거래내역 엑셀을 표준화하고 거래처·계정과목을 규칙과 AI로 추천한 뒤, 담당자 확인을 거쳐 희망이음 회계 업무에 등록하는 자동화 시스템입니다.</p>
-<div class="tags"><span class="tag">엑셀 자동화</span><span class="tag">AI 계정 분류</span><span class="tag">희망이음 연동</span></div>
-<a class="go" href="./hopebridge/"><span>제안서 보기</span><span aria-hidden="true">→</span></a>
-</article>
-<article>
-<div class="num">05</div>
-<h3>어르신을 위한 큰 버튼·음성 명령 스마트폰 앱 개발</h3>
-<p class="desc">삼성 갤럭시에서 큰 버튼 5개와 한국어 음성 명령으로 전화·사진·카카오톡·영상통화·음악을 쉽게 사용할 수 있도록 돕는 무료 공개 앱입니다.</p>
-<div class="tags"><span class="tag">고령자 접근성</span><span class="tag">음성 명령</span><span class="tag">갤럭시 앱</span></div>
-<a class="go" href="./app4seniors/"><span>제안서 보기</span><span aria-hidden="true">→</span></a>
-</article>
-<article>
-<div class="num">06</div>
-<h3>공유오피스 입주사 앱 디자인 개선 및 앱스토어 출시</h3>
-<p class="desc">기존 React Native·Expo 앱의 기능과 업무 흐름을 유지하면서 약 30개 화면의 디자인을 개선하고, 실기기·보안 검증 후 iOS·Android 앱스토어 출시까지 진행하는 프로젝트입니다.</p>
-<div class="tags"><span class="tag">React Native·Expo</span><span class="tag">앱 디자인 개선</span><span class="tag">앱스토어 출시</span></div>
-<a class="go" href="./appofficemng/"><span>제안서 보기</span><span aria-hidden="true">→</span></a>
-</article>
+<nav class="tabs" role="tablist" aria-label="자료실 메뉴">
+<button class="tab" id="tab-proposals" type="button" role="tab" aria-selected="true" aria-controls="panel-proposals">제안서 목록</button>
+<button class="tab" id="tab-projects" type="button" role="tab" aria-selected="false" aria-controls="panel-projects">프로젝트</button>
+</nav>
+
+<section class="panel" id="panel-proposals" role="tabpanel" aria-labelledby="tab-proposals">
+<div class="section-head"><h2>제안서 목차</h2><span class="count">등록된 제안서 6건</span></div>
+<div class="cards">
+<article><div class="num">01</div><h3>제조 현장-CS 실시간 협업 시스템 구축</h3><p class="desc">외주 CS와 제조 현장·물류처를 직접 연결해 불량 판정 및 배송 문의를 신속하게 처리하고, 본사에서 요청·응답 이력과 지연 현황을 통합 관리하는 웹 시스템입니다.</p><div class="tags"><span class="tag">CS 업무</span><span class="tag">실시간 알림</span><span class="tag">현장 협업</span></div><a class="go" href="./cs/"><span>제안서 보기</span><span aria-hidden="true">→</span></a></article>
+<article><div class="num">02</div><h3>학원 전용 교재 주문·판매 플랫폼 구축</h3><p class="desc">학원별 전용 URL·QR을 통해 수강생과 학부모가 로그인 없이 지정 교재를 주문·결제하고, 총판 관리자가 학원·교재·주문·배송·매출을 통합 관리하는 판매몰입니다.</p><div class="tags"><span class="tag">학원별 주문몰</span><span class="tag">PG 결제</span><span class="tag">주문·배송 관리</span></div><a class="go" href="./hakwon/"><span>제안서 보기</span><span aria-hidden="true">→</span></a></article>
+<article><div class="num">03</div><h3>중고차 차량 검수 및 고객용 리포트 시스템 구축</h3><p class="desc">여러 지점의 직원이 차량 검수 항목·사진·판금 및 도막 수치를 입력하면 고객용 모바일 리포트를 생성하고, 차량별 URL과 카카오 알림톡으로 결과를 전달하는 시스템입니다.</p><div class="tags"><span class="tag">차량 검수</span><span class="tag">모바일 리포트</span><span class="tag">카카오 알림톡</span></div><a class="go" href="./salecar/"><span>제안서 보기</span><span aria-hidden="true">→</span></a></article>
+<article><div class="num">04</div><h3>희망이음 은행 거래내역 자동 분류 및 회계 입력 시스템 구축</h3><p class="desc">은행별 거래내역 엑셀을 표준화하고 거래처·계정과목을 규칙과 AI로 추천한 뒤, 담당자 확인을 거쳐 희망이음 회계 업무에 등록하는 자동화 시스템입니다.</p><div class="tags"><span class="tag">엑셀 자동화</span><span class="tag">AI 계정 분류</span><span class="tag">희망이음 연동</span></div><a class="go" href="./hopebridge/"><span>제안서 보기</span><span aria-hidden="true">→</span></a></article>
+<article><div class="num">05</div><h3>어르신을 위한 큰 버튼·음성 명령 스마트폰 앱 개발</h3><p class="desc">삼성 갤럭시에서 큰 버튼 5개와 한국어 음성 명령으로 전화·사진·카카오톡·영상통화·음악을 쉽게 사용할 수 있도록 돕는 무료 공개 앱입니다.</p><div class="tags"><span class="tag">고령자 접근성</span><span class="tag">음성 명령</span><span class="tag">갤럭시 앱</span></div><a class="go" href="./app4seniors/"><span>제안서 보기</span><span aria-hidden="true">→</span></a></article>
+<article><div class="num">06</div><h3>공유오피스 입주사 앱 디자인 개선 및 앱스토어 출시</h3><p class="desc">기존 React Native·Expo 앱의 기능과 업무 흐름을 유지하면서 약 30개 화면의 디자인을 개선하고, 실기기·보안 검증 후 iOS·Android 앱스토어 출시까지 진행하는 프로젝트입니다.</p><div class="tags"><span class="tag">React Native·Expo</span><span class="tag">앱 디자인 개선</span><span class="tag">앱스토어 출시</span></div><a class="go" href="./appofficemng/"><span>제안서 보기</span><span aria-hidden="true">→</span></a></article>
 </div>
-<footer>ProjectAnalysis · 프로젝트 제안서 모음</footer>
+</section>
+
+<section class="panel project" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+<div class="section-head"><h2>운영·시연 프로젝트</h2><span class="count">등록된 프로젝트 4건</span></div>
+<div class="cards">
+<article><div class="project-type">FOOD SERVICE · POS</div><h3>음식업 포스 시스템</h3><p class="desc">음식점의 메뉴·테이블·주문·결제·주방 출력·재고·매출 관리를 지원하는 웹 기반 음식업 POS 관리 시스템입니다.</p><div class="tags"><span class="tag">매장 POS</span><span class="tag">주문·결제</span><span class="tag">매출 관리</span></div><a class="go external" href="https://food-pos-platform.pages.dev/" target="_blank" rel="noopener noreferrer"><span>프로젝트 열기</span><span aria-hidden="true">↗</span></a></article>
+<article><div class="project-type">QR ORDER · TABLE</div><h3>QRCode 테이블 주문 시스템</h3><p class="desc">테이블 QR코드로 고객이 메뉴를 확인하고 주문하면 매장 관리자 화면에서 주문 접수와 조리 진행 상태를 관리하는 비대면 주문 시스템입니다.</p><div class="tags"><span class="tag">테이블 QR 주문</span><span class="tag">주문 상태 관리</span><span class="tag">매장 관리자</span></div><a class="go external" href="https://qrcodemenu-16p.pages.dev/" target="_blank" rel="noopener noreferrer"><span>프로젝트 열기</span><span aria-hidden="true">↗</span></a></article>
+<article><div class="project-type">CLUB · COMMUNITY</div><h3>열풍 패러글라이딩 홈페이지</h3><p class="desc">열풍 패러글라이딩 클럽의 소개와 활동 정보를 전달하는 반응형 공식 홈페이지입니다.</p><div class="tags"><span class="tag">클럽 홈페이지</span><span class="tag">반응형 웹</span><span class="tag">커뮤니티</span></div><a class="go external" href="https://hotpara-com.pages.dev/" target="_blank" rel="noopener noreferrer"><span>프로젝트 열기</span><span aria-hidden="true">↗</span></a></article>
+<article><div class="project-type">LOTTERY · NUMBER PICKER</div><h3>로또번호 추천 시스템</h3><p class="desc">로또 번호 조합을 생성하고 여러 게임의 추천 번호를 한 번에 확인할 수 있는 웹 서비스입니다.</p><div class="tags"><span class="tag">번호 조합 생성</span><span class="tag">추천 게임</span><span class="tag">웹 서비스</span></div><a class="go external" href="https://lotto-number-recommendations.pages.dev/" target="_blank" rel="noopener noreferrer"><span>프로젝트 열기</span><span aria-hidden="true">↗</span></a></article>
+</div>
+</section>
+
+<footer>ProjectAnalysis · 제안서 및 프로젝트 포트폴리오</footer>
 </main>
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+function activateTab(tab) {
+  tabs.forEach(item => {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+  panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+}
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateTab(tab));
+  tab.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const next = tabs[(index + direction + tabs.length) % tabs.length];
+      activateTab(next);
+      next.focus();
+    }
+  });
+});
+tabs[0].tabIndex = 0;
+tabs[1].tabIndex = -1;
+</script>
 </body>
 </html>
