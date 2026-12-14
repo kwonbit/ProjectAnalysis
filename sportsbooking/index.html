@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="스포츠 시설 코트 대관, 오픈플레이, 레슨 예약과 온라인 결제·환불을 통합하는 플랫폼 구축 제안서">
+<title>스포츠 시설 통합 예약·결제 플랫폼 구축 제안서</title>
+<style>
+:root{--ink:#18263b;--muted:#607087;--line:#e1e8f0;--blue:#2457a7;--navy:#142b4d;--bg:#f4f7fb;--paper:#fff;--green:#17634a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Malgun Gothic",sans-serif;line-height:1.75}
+main{max-width:1100px;margin:auto;padding:34px 22px 70px}
+.hero{padding:48px 44px;border-radius:24px;background:linear-gradient(130deg,#142b4d,#2457a7 70%,#3979b9);color:white;box-shadow:0 16px 38px #142b4d22}
+.eyebrow{font-size:12px;letter-spacing:.15em;font-weight:800;color:#c7dcfa}.hero h1{font-size:34px;line-height:1.35;margin:14px 0}.hero p{max-width:760px;color:#e5efff;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero-meta span{font-size:12px;border:1px solid #ffffff55;background:#ffffff12;padding:6px 11px;border-radius:999px}
+nav{position:sticky;top:0;z-index:5;margin:18px 0 26px;padding:10px 12px;background:#f4f7fbeF;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:7px;overflow:auto}
+nav a{white-space:nowrap;text-decoration:none;color:#40536d;font-size:13px;font-weight:700;padding:7px 11px;border-radius:8px}nav a:hover{background:#e5edf8;color:var(--blue)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px 30px;margin:16px 0;box-shadow:0 5px 18px #0f172a08;scroll-margin-top:82px}
+h2{font-size:23px;margin:0 0 18px;line-height:1.4}h3{font-size:17px;margin:20px 0 8px}p{margin:8px 0 14px}.lead{font-size:16px;color:#40536d}
+ul,ol{padding-left:22px}li{margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{border:1px solid var(--line);border-radius:13px;padding:17px;background:#fbfdff}.tile h3{margin:0 0 7px}.tile p{margin:0;color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0 6px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f1f5fa;color:#33465f;font-weight:800}td:last-child,th:last-child{text-align:right}.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.price-card{border:1px solid var(--line);border-radius:14px;padding:18px}.price-card.featured{border:2px solid var(--blue);background:#f6f9ff}.price-card .type{font-size:12px;color:var(--muted);font-weight:800}.price{font-size:25px;font-weight:800;margin:6px 0;color:var(--navy)}.price-card ul{font-size:13px;color:#52647b;padding-left:18px}
+.callout{border-left:4px solid var(--blue);background:#f1f6ff;padding:15px 18px;border-radius:0 10px 10px 0;margin:16px 0}.small{font-size:13px;color:var(--muted)}.total td{font-weight:800;background:#f5f8fc}.flow{font-family:Arial,sans-serif;background:#f5f8fc;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-wrap:anywhere;text-align:center;font-weight:700;color:#28476f}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 0 0}
+@media(max-width:760px){main{padding:16px 12px 40px}.hero{padding:32px 24px}.hero h1{font-size:27px}section{padding:22px 18px}.grid,.price-grid{grid-template-columns:1fr}table{font-size:12px}th,td{padding:8px 7px}}
+@media print{body{background:white}main{max-width:none;padding:0}.hero,section{box-shadow:none;break-inside:avoid}.hero{border-radius:0}nav{display:none}section{margin:10px 0;border:1px solid #ddd}.price-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<div class="eyebrow">SPORTS FACILITY · BOOKING & PAYMENT PLATFORM</div>
+<h1>스포츠 시설 통합<br>예약·결제 플랫폼 구축 제안서</h1>
+<p>코트 대관부터 오픈플레이·아카데미·레슨까지. 이용자에게는 간편한 모바일 예약 경험을, 운영사에는 예약·정원·결제·환불을 통합하는 관리 시스템을 제공합니다.</p>
+<div class="hero-meta"><span>모바일 우선 반응형 웹</span><span>PWA 확장 고려</span><span>코트 2면 통합 운영</span><span>온라인 선결제</span></div>
+</header>
+<nav aria-label="문서 목차">
+<a href="#overview">개요</a><a href="#features">주요 기능</a><a href="#tech">핵심 설계</a><a href="#schedule">일정</a><a href="#price">비용</a><a href="#operation">운영비</a><a href="#ownership">소유권</a><a href="#qa">검수</a>
+</nav>
+<section id="overview"><h2>01. 프로젝트 개요</h2><p class="lead">스포츠 시설을 직접 운영하는 회사가 코트 2면과 각종 프로그램을 한곳에서 판매·운영하는 웹 플랫폼을 구축합니다.</p>
+<div class="grid">
+<div class="tile"><h3>이용자 편의</h3><p>회원가입 후 일정·잔여 정원을 확인하고 예약, 결제, 취소·환불을 모바일에서 처리합니다.</p></div>
+<div class="tile"><h3>운영 효율</h3><p>관리자는 코트·상품·가격·휴무·정원·예약·결제·환불을 하나의 관리자 화면에서 관리합니다.</p></div>
+<div class="tile"><h3>예약 신뢰성</h3><p>서버와 DB에서 예약 잠금 및 중복 검증을 수행해 같은 시간대의 이중 판매를 방지합니다.</p></div>
+<div class="tile"><h3>확장 기반</h3><p>쿠폰, 포인트, 이용권, 추가 코트·시설, 통계 기능을 단계적으로 확장할 수 있도록 설계합니다.</p></div>
+</div></section>
+<section id="features"><h2>02. 주요 기능</h2>
+<h3>이용자 서비스</h3><ul><li>회원가입·로그인 및 휴대전화 본인인증 연동</li><li>코트 대관, 오픈플레이, 아카데미·레슨 목록과 상세</li><li>날짜·시간·코트별 예약 가능 여부, 정원·잔여 인원 확인</li><li>예약 신청, 온라인 카드·간편결제, 예약 완료 안내</li><li>마이페이지 예약·결제 내역, 취소·환불 신청 및 상태 조회</li><li>모바일·태블릿·PC 반응형 화면 및 PWA 설치 지원</li></ul>
+<h3>관리자 서비스</h3><ul><li>오늘 예약·이용·결제·취소·환불 대시보드</li><li>회원, 코트 2면, 운영시간, 휴무일, 점검·예약불가 시간 관리</li><li>대관 상품·시간 단위·가격, 오픈플레이·레슨 일정·정원 관리</li><li>예약 상태 변경, 신청자 확인, 취소 수수료 및 환불 처리</li><li>PG 거래번호·승인·취소 이력, 기간별 기본 매출·예약 통계</li></ul></section>
+<section id="tech"><h2>03. 중복 예약·결제 경합 방지 설계</h2><p>화면에 표시된 잔여 시간만 믿지 않고 최종 예약 가능 여부를 서버와 데이터베이스가 판정합니다.</p>
+<ol><li>예약 요청 시 서버가 해당 코트·시간 또는 프로그램 정원에 원자적 잠금을 시도합니다.</li><li>잠금에 성공한 요청만 만료 시각이 있는 임시 예약(결제 대기)을 생성합니다.</li><li>DB 트랜잭션과 고유 제약 또는 자원 행 잠금·시간 겹침 검증으로 동시 예약을 차단합니다.</li><li>PG 승인 API 조회 또는 서명 검증된 웹훅으로 결제 결과를 서버에서 확인합니다.</li><li>승인 확인 후 예약을 확정하고, 실패·취소·시간 초과 시 임시 예약을 해제합니다.</li><li>중복 웹훅·중복 클릭은 예약 ID와 결제 시도 ID의 멱등성 키로 방어합니다.</li><li>PG 승인 후 내부 저장 실패는 결제 대사 작업으로 찾아 재처리 또는 취소 대상으로 분류합니다.</li></ol>
+<div class="flow">임시 예약(결제 대기) → PG 승인 서버 검증 → 예약 확정 → 이용 완료<br>결제 실패·취소·시간 초과 → 임시 예약 해제<br>확정 예약 취소 → 취소 수수료 계산 → PG 환불 → 환불 완료</div>
+<p class="small">코트 대관은 시간 구간 중첩 검증, 오픈플레이·레슨은 정원 잠금 후 인원 증가 방식으로 처리합니다. 구체 DB 제약 방식은 선택 DB와 상세 예약 규칙에 따라 확정합니다.</p>
+<h3>결제·환불 안전장치</h3><ul><li>브라우저 복귀 파라미터만 신뢰하지 않고 서버에서 PG 승인 상태·금액을 재검증</li><li>전체·부분 취소 결과를 PG에서 확인한 후 내부 환불 상태 갱신</li><li>승인·취소·환불의 요청 ID, PG 거래번호, 처리자, 시각을 감사 로그로 기록</li><li>실패·미확정 거래는 관리자 재처리 목록과 대사 절차로 관리</li></ul></section>
+<section id="schedule"><h2>04. 구축 일정</h2><p>표준형 예상 기간은 약 8~10주입니다. PG·본인인증 심사와 정책 확정에 따라 조정됩니다.</p>
+<table><thead><tr><th>단계</th><th>기간</th><th>주요 산출물</th></tr></thead><tbody>
+<tr><td>요구사항·정책 정의</td><td>1주</td><td>기능 명세, 예약·환불 정책, 화면 흐름</td></tr>
+<tr><td>UX/UI·데이터 설계</td><td>1~2주</td><td>반응형 화면, DB·권한 설계</td></tr>
+<tr><td>회원·시설·상품 관리</td><td>1~2주</td><td>로그인, 코트·상품·운영시간 관리</td></tr>
+<tr><td>예약·정원 엔진</td><td>2주</td><td>슬롯 조회, 임시 잠금, 중복 방지</td></tr>
+<tr><td>PG·취소·환불 연동</td><td>1~2주</td><td>승인 검증, 웹훅, 취소·대사</td></tr>
+<tr><td>관리자·알림·통계</td><td>1주</td><td>운영 대시보드, 알림, 기본 통계</td></tr>
+<tr><td>통합 테스트·오픈</td><td>1주</td><td>경합·실패 테스트, 배포, 교육</td></tr>
+</tbody></table></section>
+<section id="price"><h2>05. 구축 유형 및 제안 비용</h2><div class="price-grid">
+<div class="price-card"><div class="type">STARTER · 최소형</div><div class="price">1,800만원</div><b>6~8주</b><ul><li>코트 대관 중심</li><li>기본 회원·예약·결제</li><li>기본 관리자 기능</li><li>기본 잠금·중복 검증</li><li>고급 통계·확장 기능 제외</li></ul></div>
+<div class="price-card featured"><div class="type">STANDARD · 권장형</div><div class="price">2,800만원</div><b>8~10주</b><ul><li>대관·오픈플레이·레슨</li><li>정원·잔여 인원 관리</li><li>PG 승인 검증·취소·환불</li><li>멱등성·실패 복구·대사</li><li>통합 관리자·알림·기본 통계</li></ul></div>
+<div class="price-card"><div class="type">EXPANSION · 확장형</div><div class="price">4,200만원</div><b>12~16주</b><ul><li>다중 시설·다중 코트 확장</li><li>쿠폰·포인트·이용권</li><li>세분화된 권한·고급 통계</li><li>자동 알림 시나리오</li><li>운영 모니터링 고도화</li></ul></div>
+</div>
+<h3>표준형 상세 개발비</h3><table><thead><tr><th>개발 항목</th><th>금액</th></tr></thead><tbody>
+<tr><td>요구사항 분석·정책·프로젝트 설계</td><td>250만원</td></tr><tr><td>UX/UI 디자인 및 반응형 화면</td><td>300만원</td></tr><tr><td>회원·인증·권한·마이페이지</td><td>250만원</td></tr><tr><td>코트·상품·일정·정원 관리</td><td>350만원</td></tr><tr><td>예약 엔진·임시 잠금·중복 방지</td><td>450만원</td></tr><tr><td>PG 결제·웹훅 검증·취소·환불</td><td>400만원</td></tr><tr><td>관리자 운영·매출 대시보드</td><td>300만원</td></tr><tr><td>문자/알림톡 연동 및 템플릿</td><td>100만원</td></tr><tr><td>보안·통합·경합 테스트 및 배포</td><td>250만원</td></tr><tr><td>문서화·운영 교육·소스 인수인계</td><td>150만원</td></tr><tr class="total"><td>합계</td><td>2,800만원</td></tr>
+</tbody></table><p class="small">제안 개발비이며 부가세 별도입니다. PG 수수료, 본인인증, 문자·알림톡, 도메인·클라우드 등 외부 서비스 실비와 PG 심사 관련 비용은 별도입니다.</p>
+<div class="callout"><b>권장:</b> 현재 요구사항을 실제 운영 수준으로 구현하려면 표준형 2,800만원·약 8~10주를 권장합니다.</div></section>
+<section><h2>06. 맞춤 개발과 노코드·로우코드 비교</h2><table><thead><tr><th>항목</th><th>맞춤 개발</th><th>노코드·로우코드</th></tr></thead><tbody>
+<tr><td>예약 경합</td><td>DB 트랜잭션·제약으로 정밀 구현</td><td>플랫폼 제약, 별도 코드 필요 가능</td></tr><tr><td>PG 승인·환불</td><td>서버 검증 및 정책 맞춤 처리</td><td>커넥터·플랜 지원 범위에 종속</td></tr><tr><td>시간 슬롯·정원</td><td>예외 규칙까지 반영 가능</td><td>복잡한 규칙에서 제약 가능</td></tr><tr><td>초기 속도</td><td>설계·개발 기간 필요</td><td>단순 기능은 빠른 구성 가능</td></tr><tr><td>장기 확장·이관</td><td>코드·DB 직접 통제 가능</td><td>플랫폼 종속 및 요금 변경 영향</td></tr></tbody></table><p>예약·결제 경합, 정원 제어, 부분 환불과 거래 대사가 핵심이므로 본 프로젝트는 맞춤 개발을 권장합니다.</p></section>
+<section id="operation"><h2>07. 월 운영비 예상</h2><table><thead><tr><th>항목</th><th>월 예상</th><th>비고</th></tr></thead><tbody>
+<tr><td>클라우드 서버·DB·백업</td><td>5만~20만원</td><td>트래픽·저장량에 따라 변동</td></tr><tr><td>모니터링·로그·메일</td><td>0~5만원</td><td>무료 구간 또는 사용량 과금</td></tr><tr><td>문자·알림톡</td><td>1만~10만원 이상</td><td>발송량·공급사별 차이</td></tr><tr><td>도메인·인증서</td><td>연 2만~5만원 수준</td><td>도메인 종류에 따라 상이</td></tr><tr><td>PG 이용료</td><td>거래액별 계약 수수료</td><td>결제수단·업종별 계약</td></tr><tr><td>본인인증</td><td>건별 또는 월정액</td><td>인증 제공사 계약에 따름</td></tr><tr><td>유지보수</td><td>월 30만~80만원</td><td>응답 시간·작업량에 따라 계약</td></tr></tbody></table><p class="small">초기 고정 운영비는 대략 월 6만~35만원 수준에서 시작할 수 있습니다. 문자·PG·본인인증 등 변동 실비와 유지보수 계약은 별도이며, 실제 비용은 업체 견적과 사용량으로 확정합니다.</p></section>
+<section id="ownership"><h2>08. 소스·데이터 소유권 및 이관</h2><ul><li>소스코드와 배포 문서를 발주사 Git 저장소로 이전</li><li>DB는 발주사 명의 또는 발주사가 통제하는 클라우드 계정에 구축</li><li>도메인·서버·PG·문자·인증 계정은 발주사 명의 사용 권장</li><li>화면 디자인 원본 및 사용 자산 목록 인계(제3자 라이선스는 해당 조건 적용)</li><li>DB 구조, 환경변수 목록, API 명세, 백업·복구 및 배포 매뉴얼 제공</li><li>다른 개발사가 유지보수할 수 있도록 운영 문서와 인수인계 지원</li></ul><p class="small">개인정보와 비밀키는 안전한 별도 절차로 이전하며, 소유권·사용권 범위는 계약서에 명시합니다.</p></section>
+<section id="qa"><h2>09. 테스트·검수 및 사후 유지보수</h2><ol><li>동일 코트·시간에 동시 예약해도 한 건만 임시 예약 또는 확정되는지 확인</li><li>결제 진행 중 슬롯 잠금과 만료 후 해제가 정상 동작하는지 확인</li><li>결제 실패·취소·시간 초과 시 임시 예약·정원이 복구되는지 확인</li><li>중복 웹훅·중복 클릭에도 결제·예약이 중복 생성되지 않는지 확인</li><li>PG 승인 후 내부 저장 실패 거래가 대사 작업으로 탐지되는지 확인</li><li>오픈플레이·레슨 정원 초과 방지, 전체·부분 환불과 수수료 계산 확인</li><li>관리자 변경 이력, 모바일 주요 브라우저, 백업·복구 테스트</li></ol>
+<div class="grid"><div class="tile"><h3>오픈 후 안정화</h3><p>검수 완료 후 1개월 무상 하자 대응(합의된 기능 범위 내 재현 가능한 결함).</p></div><div class="tile"><h3>월 유지보수</h3><p>월 30만원부터 제안. 경미한 오류 수정, 정기 점검, 백업 상태 확인, 운영 문의를 포함하며 범위·응답 시간은 계약으로 확정.</p></div></div>
+<p class="small">야간·휴일 긴급 대응 또는 24시간 SLA는 별도 협의합니다. 쿠폰·포인트·정기권·추가 시설 등 신규 기능은 별도 견적입니다.</p></section>
+<section><h2>10. 수행 경험 및 제안 결론</h2><p>음식업 POS 및 QR 테이블 주문 서비스에서 메뉴·테이블·주문·결제·관리자 흐름, 데이터 처리, 주문 상태 관리 및 웹 배포를 구현한 경험을 기반으로 본 프로젝트의 운영형 웹 시스템을 구축합니다.</p><p>다만 이는 스포츠 시설 예약·PG 결제와 동일한 상용 구축 실적을 의미하지 않습니다. 스포츠 시설 특유의 동시 예약·결제·환불은 본 프로젝트에서 별도 설계하고 검수합니다.</p><div class="callout"><b>최종 제안:</b> 표준형 2,800만원 / 약 8~10주를 기준으로 착수하고, 운영 데이터에 따라 쿠폰·이용권·포인트·추가 시설 기능을 단계적으로 확장합니다.</div><p class="small">최종 금액과 일정은 예약 단위·정원·취소 정책, PG사, 본인인증 및 알림 제공사를 확정한 뒤 계약 범위와 함께 확정합니다.</p></section>
+<footer>ProjectAnalysis · 스포츠 시설 통합 예약·결제 플랫폼 구축 제안서</footer>
+</main>
+</body></html>
