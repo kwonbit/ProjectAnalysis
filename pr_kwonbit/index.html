@@ -103,6 +103,23 @@
 </div></section>
 <footer>본 페이지는 제공된 「개발자 Profile (권상득)」 문서의 경력·기술·프로젝트 정보를 바탕으로 재구성했습니다. 개인 식별번호, 상세 거주지 등 공개 프로필에 불필요한 정보는 제외했습니다.</footer>
 </main><script>
+const sourceRows=[...document.querySelectorAll('.source-project-table tbody tr')];
+const projectList=document.getElementById('project-list');
+sourceRows.forEach((row,index)=>{
+ const cells=[...row.querySelectorAll('td')].map(cell=>cell.textContent.trim().replace(/\\s+/g,' '));
+ const [period,project,client,environment,dbms,note]=cells;
+ const article=document.createElement('article');article.className='project-record';
+ const date=document.createElement('div');date.className='record-date';date.textContent=period||'기간 미기재';
+ const content=document.createElement('div');
+ const heading=document.createElement('h3');
+ const number=document.createElement('span');number.className='record-number';number.textContent=String(index+1).padStart(2,'0');
+ heading.append(number,document.createTextNode(project||'프로젝트명 미기재'));
+ const meta=document.createElement('div');meta.className='record-meta';
+ [['고객사',client],['개발환경',environment],['DBMS',dbms]].forEach(([label,value])=>{if(value&&value!=='—'){const span=document.createElement('span');const b=document.createElement('b');b.textContent=label;span.append(b,document.createTextNode(value));meta.append(span);}});
+ content.append(heading,meta);
+ if(note){const detail=document.createElement('div');detail.className='record-note';detail.textContent='비고: '+note;content.append(detail);}
+ article.append(date,content);projectList.append(article);
+});
 const projectTabs=[...document.querySelectorAll('.project-tab')];
 const projectPanels=[...document.querySelectorAll('.project-panel')];
 projectTabs.forEach((tab,index)=>{
