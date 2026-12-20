@@ -17,6 +17,7 @@ header p{margin:0;max-width:720px;color:#e3ecf8}
 .tabs{display:flex;gap:8px;margin:28px 0 20px;padding:6px;background:#e8eef7;border-radius:13px;width:max-content;max-width:100%}
 .tab{appearance:none;border:0;background:transparent;color:#52627a;font:inherit;font-size:15px;font-weight:700;padding:10px 22px;border-radius:9px;cursor:pointer}
 .tab[aria-selected="true"]{background:#fff;color:var(--blue);box-shadow:0 2px 8px #0f172a12}
+.wishket-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0 0 0 4px;padding:10px 19px;border-radius:9px;background:#f05a28;border:1px solid #dc4819;color:#fff;text-decoration:none;font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 2px 7px #c2410c30}.wishket-link:hover{background:#d94718}.wishket-link:focus-visible{outline:3px solid #172338;outline-offset:3px}
 .panel[hidden]{display:none}
 .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:24px 0 14px}
 h2{font-size:21px;margin:0}
@@ -36,7 +37,7 @@ a.external{background:#17634a}
 a.external:hover{background:#104c39}
 footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
 @media(max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.proposal-head{align-items:flex-start}.proposal-tools{width:100%}.status-filters{width:100%}.filter-btn{flex:1;padding:8px 6px;font-size:11px}.proposal-tools .count{margin-left:auto}main{padding:22px 14px 40px}header{padding:30px 23px}h1{font-size:26px}.cards{grid-template-columns:1fr}article{min-height:0}.tabs{width:100%}.tab{flex:1;padding:10px 12px}}
+@media(max-width:560px){.proposal-head{align-items:flex-start}.proposal-tools{width:100%}.status-filters{width:100%}.filter-btn{flex:1;padding:8px 6px;font-size:11px}.proposal-tools .count{margin-left:auto}main{padding:22px 14px 40px}header{padding:30px 23px}h1{font-size:26px}.cards{grid-template-columns:1fr}article{min-height:0}.tabs{width:100%}.tab{flex:1;padding:10px 12px}.wishket-link{margin:0;padding:10px 12px;font-size:13px}}
 @media print{body{background:white}main{padding:0}header{print-color-adjust:exact}.tabs{display:none}.panel[hidden]{display:block}.cards{grid-template-columns:1fr 1fr}a.go{color:white;print-color-adjust:exact}}
 </style>
 </head>
@@ -52,6 +53,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:34px}
 <button class="tab" id="tab-proposals" type="button" role="tab" aria-selected="true" aria-controls="panel-proposals">제안서 목록</button>
 <button class="tab" id="tab-projects" type="button" role="tab" aria-selected="false" aria-controls="panel-projects">프로젝트</button>
 <button class="tab" id="tab-selfpr" type="button" role="tab" aria-selected="false" aria-controls="panel-selfpr">자기PR</button>
+<a class="wishket-link" href="https://www.wishket.com/" target="_blank" rel="noopener noreferrer" aria-label="위시켓 새 창에서 열기">위시켓 <span aria-hidden="true">↗</span></a>
 </nav>
 
 <section class="panel" id="panel-proposals" role="tabpanel" aria-labelledby="tab-proposals">
