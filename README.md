@@ -23,3 +23,9 @@
 ## 타로·사주 상담 앱 개발 제안서
 - [제안서 웹페이지](./tarot/index.html)
 - [제안서 원문(Markdown)](./tarot/proposal.md)
+
+
+## 보험 대리점 콜센터·자동차보험 관리 웹 시스템 제안서
+- [제안서 웹페이지](./insurance/index.html)
+- [제안서 원문(Markdown)](./insurance/proposal.md)
+
