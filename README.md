@@ -18,3 +18,8 @@
 ## 중고차 차량 검수 리포트 시스템 제안서
 - [웹 제안서 보기](./salecar/index.html)
 - [제안서 원문 보기](./salecar/proposal.md)
+
+
+## 타로·사주 상담 앱 개발 제안서
+- [제안서 웹페이지](./tarot/index.html)
+- [제안서 원문(Markdown)](./tarot/proposal.md)
